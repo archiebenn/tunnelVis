@@ -4,9 +4,9 @@
 
 # tunnelVis
 
-![Build wheels](https://github.com/archiebenn/seeVol/actions/workflows/wheels.yml/badge.svg)
+![Build wheels](https://github.com/archiebenn/tunnelVis/actions/workflows/wheels.yml/badge.svg)
 
-`seevol` is a network analysis toolkit for working with binary 3D volumes, where 1 represents a solid/opaque voxel, and 0 represents an open/transparent voxel in the volume. There are currently two main aspects being developed for analysis: spatial (physical connectivity) and visibility (line-of-sight connectivity).
+`tunnelvis` is a network analysis toolkit for working with binary 3D volumes represented as voxels, where 1 represents a solid/opaque voxel, and 0 represents an open/transparent voxel in the volume. There are currently two main aspects being developed for analysis: spatial (physical connectivity) and visibility (line-of-sight connectivity).
 
 ### Spatial analysis
 
@@ -14,7 +14,7 @@ BFS [TODO]
 
 ### Visibility analysis
 
-Visibility aspect of seevol analyses line-of-sight visibility across open areas of the volume.
+Visibility analysis in `tunnelvis` analyses line-of-sight visibility across open areas of the volume.
 
 The core functionality is based on the Amanatides & Woo voxel traversal algorithm <sup>1</sup> and is implemented in C++ to compute straight line visibility between pairs of open (non solid) voxels in a given volume.  
 
@@ -32,16 +32,16 @@ Pyvista is a dependency for visualisations of the visibility metrics output onto
 
 ## Installation
 
-To install seevol:
+To install tunnelvis:
 
 ```bash
-pip install seevol
+pip install tunnelvis
 ```
 
 or for uv users:
 
 ```bash
-uv pip install seevol
+uv pip install tunnelvis
 ```
 
 ## Usage
@@ -75,7 +75,7 @@ The [quickstart example](examples/quickstart.py) creates a small volume of open 
 
 ```python
 import numpy as np
-import seevol
+import tunnelvis
 
 # 0 = open, 1 = solid
 volume = np.zeros((3, 3, 3), dtype=np.uint8)
@@ -84,7 +84,7 @@ volume = np.zeros((3, 3, 3), dtype=np.uint8)
 volume[1, 1, 1] = 1
 
 # calculate pairwise voxel visibility
-coords, edges = seevol.visible_pairs(volume)
+coords, edges = tunnelvis.visible_pairs(volume)
 
 print(f"{len(coords)} open voxels containing {len(edges)} visible pairs")
 ```
@@ -103,13 +103,13 @@ To import your own 3D NumPy volume and calculate visibility as with the above ex
 
 ```python
 import numpy as np
-import seevol
+import tunnelvis
 
 # load your own 3D NumPy volume: 1 = solid, 0 = open
 volume = np.load("my_volume.npy")
 
 # calculate pairwise voxel visibility
-coords, edges = seevol.visibility_graph(volume)
+coords, edges = tunnelvis.visibility_graph(volume)
 
 print(f"{len(coords)} open voxels containing {len(edges)} visible pairs")
 ```
