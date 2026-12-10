@@ -2,7 +2,7 @@
   <img src="images/readme_banner.png" alt="3D visualisation of an artificial ant nest volume coloured by voxel visibility" width="800">
 </p>
 
-# seeVol
+# tunnelVis
 
 ![Build wheels](https://github.com/archiebenn/seeVol/actions/workflows/wheels.yml/badge.svg)
 
